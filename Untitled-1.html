@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Héritage Sincère</title>
+
+  <!-- Polices Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Lato", sans-serif;
+      background-color: #3f5a48; /* 🌲 Vert forêt */
+      color: #f9f9f9;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      color: #ffd700; /* Doré pour titres */
+    }
+
+    /* --- Header --- */
+    header {
+      background: linear-gradient(135deg, #8b1f3f, #3f5a48); /* Rouge coucher + Vert forêt */
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo span {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    /* Menu Burger */
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    nav {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 200px;
+      background: #2e2e2e;
+      display: none;
+      flex-direction: column;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    nav a:hover {
+      background: #8b1f3f;
+    }
+
+    .menu-active {
+      display: flex;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      height: 80vh;
+      background: url("https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffd700; /* Doré */
+      color: #3f5a48;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #e6c200;
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* --- Formulaire --- */
+    #contact .card {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    form input, 
+    form textarea, 
+    form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    form textarea {
+      resize: vertical;
+    }
+
+    form button {
+      background: #8b1f3f; /* Accent coucher de soleil */
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: #60152a;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #222;
+      color: #bbb;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Logo">
+      <span>Héritage Sincère</span>
+    </div>
+    <div class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('menu-active')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#histoire">Mon histoire</a>
+      <a href="#souhait">Mon souhait</a>
+      <a href="#notaire">Notaire</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero-content">
+      <h1>Un héritage de vie à partager</h1>
+      <p>Un témoignage sincère, un souhait authentique</p>
+      <a href="#histoire" class="btn">Découvrir mon histoire</a>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section id="histoire">
+    <h2>Mon histoire</h2>
+    <div class="card">
+      <p>
+        [Ici, tu racontes sa vie : ses origines, ses valeurs, les épreuves traversées…]
+      </p>
+    </div>
+  </section>
+
+  <!-- SOUHAIT -->
+  <section id="souhait">
+    <h2>Mon souhait</h2>
+    <div class="card">
+      <p>
+        Sans héritier direct, j’ai choisi de transmettre mes biens pour qu’ils puissent servir à une cause juste et sincère.  
+        Mon souhait est d’apporter aide et soutien par un acte concret et réfléchi.
+      </p>
+    </div>
+  </section>
+
+  <!-- NOTAIRE -->
+  <section id="notaire">
+    <h2>Mon notaire</h2>
+    <div class="card">
+      <p>
+        Ce projet est accompagné par mon notaire officiel :  
+        <strong>[Nom du notaire, étude notariale, coordonnées]</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Me contacter</h2>
+    <div class="card">
+      <form>
+        <label>Nom</label>
+        <input type="text" required>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Message</label>
+        <textarea rows="5" required></textarea>
+
+        <button type="submit">Envoyer</button>
+      </form>
+      <p style="margin-top:15px; font-size:0.9rem; color:#ddd;">
+        ⚠️ Je ne demande jamais d’argent ni de données bancaires. Mon souhait est sincère et encadré légalement.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="google_translate_element"></div>
+    <p>&copy; 2025 Héritage Sincère - Site officiel</p>
+  </footer>
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {pageLanguage: 'fr', includedLanguages: 'fr,en,es,de,it,ar'},
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
